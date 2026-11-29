@@ -128,11 +128,15 @@ final report contains.
   or edition switch; explicit settings still win over new defaults). Migrations
   are additive and safe with the previous release still running.
 - **Heavy jobs one at a time.** Full test suites, image builds, releases and
-  production builds run under `flock <board-dir>/.heavy.lock <command>`.
+  production builds run under `flock <board-dir>/.heavy.lock <command>`
+  (on macOS, install `flock` or use any equivalent single-holder lock).
   Targeted tests between checkpoints; the full suite once per final checkpoint.
-- **Isolation.** Unique test database per agent (e.g. a per-agent DB name or
-  partition variable such as Elixir's `MIX_TEST_PARTITION`), unique Docker
-  names, tags and port ranges.
+- **Isolation.** Each agent gets its own test database and its own dev
+  server ports, using whatever the stack provides (a per-worktree DB name or
+  URL in the env file, a test partition variable such as Elixir's
+  `MIX_TEST_PARTITION`, or a `DATABASE_URL` / test DB name per worktree for
+  Node, Rails, Django, Go and most other stacks). Container names,
+  image tags and port ranges are unique per agent too.
 - **Checkpoints.** Each worker messages its quality master and QM-2 (a) after the
   first meaningful commit, (b) midway, (c) before asking the EM for review.
 - **Usage limits.** On a usage/rate limit: stop cleanly, leave a WIP commit, log

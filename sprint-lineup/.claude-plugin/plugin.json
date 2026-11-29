@@ -1,6 +1,6 @@
 {
   "name": "sprint-lineup",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Run a large task as a reviewed agent team: clarify with one or two questions, share a milestone plan, then start an engineering manager, quality and security masters and workers on a shared board with same-commit review gates, ordered merges and a usage-limit watchdog.",
   "author": { "name": "ModelRiver" }
 }

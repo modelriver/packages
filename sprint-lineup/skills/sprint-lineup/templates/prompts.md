@@ -77,11 +77,12 @@ List anything only the owner can do (keys, settings, approvals).
 Your lane: <deliverable, precise; what is in and out of scope>.
 Setup:
   cd <repo> && git worktree add -b <branch> <worktree> <base branch>
-  cd <worktree> && . <env file> && export MIX_TEST_PARTITION=<name>
+  cd <worktree> && . <env file> && <per-worktree test DB setting, e.g.
+  export DATABASE_URL=<…>_<name> or export MIX_TEST_PARTITION=<name>>
   <install deps>
 Commit on your branch only; never push or merge; keep the worktree.
-Commit messages end with: <attribution lines>.
-Heavy jobs under flock <lock>. Docker names/ports: prefix <name>, ports <range>.
+Commit messages follow the repository's convention (<trailers it requires, if any>).
+Heavy jobs under flock <lock>. Container names/ports: prefix <name>, ports <range>.
 Hard rule: <backward-compat rule, e.g. "with the switch unset, behaviour is
 exactly today's">.
 Build: <numbered items, each with the behaviour and the tests it needs>.

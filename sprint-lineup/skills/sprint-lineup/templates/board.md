@@ -29,10 +29,12 @@ entries) under **Log**, one or two dated lines each.
 
 ## Shared rules
 
-- Environment: `. <scratchpad>/env.sh`; your own test DB (`MIX_TEST_PARTITION=<worktree>`).
+- Environment: `. <scratchpad>/env.sh`; your own test DB, set the way this stack does it
+  (<per-worktree DB setting, e.g. `DATABASE_URL=…_<worktree>` or `MIX_TEST_PARTITION=<worktree>`>).
 - Heavy jobs (full suite, image build, release, production build):
   `flock <board-dir>/.heavy.lock <command>`.
-- Docker names/tags prefixed with your worktree name; ports: W1 4210-19, W2 4220-29, …
+- Container names/tags prefixed with your worktree name; each worker gets its own port
+  range (<e.g. W1 4210-19, W2 4220-29, …>).
 - Shared files: edit only your own named block; log new blocks here.
 - Checkpoints: message your quality master and QM-2 after (a) the first
   meaningful commit, (b) midway, (c) before asking EM for review.
