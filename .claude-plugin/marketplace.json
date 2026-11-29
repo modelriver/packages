@@ -1,0 +1,11 @@
+{
+  "name": "modelriver",
+  "owner": { "name": "ModelRiver" },
+  "plugins": [
+    {
+      "name": "sprint-lineup",
+      "source": "./sprint-lineup",
+      "description": "Run a large task as a reviewed agent team with a milestone plan, review gates and ordered merges."
+    }
+  ]
+}
